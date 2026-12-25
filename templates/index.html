@@ -3,376 +3,473 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cartoonify Image</title>
-  <style>
-    :root {
-      --bg-light: #f5f5f5;
-      --bg-dark: #1e1e1e;
-      --text-light: #333;
-      --text-dark: #f5f5f5;
-      --primary: #4CAF50;
-      --primary-hover: #45a049;
-      --accent: #2b2b2b;
-      --accent-hover: #1a1a1a;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background-color: var(--bg-light);
-      color: var(--text-light);
-      transition: background 0.3s, color 0.3s;
-    }
-
-    body.dark-mode {
-      background-color: var(--bg-dark);
-      color: var(--text-dark);
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 30px;
-      background-color: var(--accent);
-      color: white;
-    }
-
-    nav h2 {
-      margin: 0;
-    }
-
-    /* Toggle Switch */
-    .switch {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .switch input {
-      display: none;
-    }
-
-    .slider {
-      position: relative;
-      width: 45px;
-      height: 22px;
-      background-color: #ccc;
-      border-radius: 34px;
-      transition: background-color 0.3s;
-    }
-
-    .slider::before {
-      content: "";
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 2px;
-      top: 2px;
-      background-color: white;
-      border-radius: 50%;
-      transition: transform 0.3s;
-    }
-
-    input:checked + .slider {
-      background-color: var(--primary);
-    }
-
-    input:checked + .slider::before {
-      transform: translateX(23px);
-    }
-
-    .toggle-label {
-      font-size: 13px;
-      color: white;
-      user-select: none;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .hero h1 {
-      font-size: 2.8em;
-      margin-bottom: 20px;
-    }
-
-    .upload-container {
-      margin: 30px auto;
-      max-width: 500px;
-    }
-
-    input[type="file"] {
-      padding: 10px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      width: 100%;
-      transition: transform 0.3s;
-    }
-
-    input[type="file"]:hover {
-      transform: scale(1.02);
-    }
-
-    button {
-      padding: 10px 20px;
-      margin-top: 10px;
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 16px;
-      transition: background-color 0.3s, transform 0.3s;
-    }
-
-    button:hover {
-      background-color: var(--primary-hover);
-      transform: scale(1.05);
-    }
-
-    .loader {
-      display: none;
-      margin: 20px auto;
-      border: 6px solid #f3f3f3;
-      border-top: 6px solid var(--accent);
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .popup {
-      display: none;
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background-color: var(--primary);
-      color: white;
-      padding: 15px 25px;
-      border-radius: 10px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.2);
-      animation: popUp 0.5s ease-out;
-      z-index: 999;
-    }
-
-    @keyframes popUp {
-      0% { transform: scale(0.5); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    img {
-      margin-top: 20px;
-      max-width: 90%;
-      border: 5px solid #ccc;
-      border-radius: 10px;
-      transition: transform 0.3s;
-    }
-
-    img:hover {
-      transform: scale(1.02);
-    }
-
-    .options {
-      margin-top: 20px;
-    }
-
-    .options a {
-      text-decoration: none;
-      padding: 10px 20px;
-      background-color: var(--accent);
-      color: white;
-      margin: 5px;
-      border-radius: 5px;
-      transition: background-color 0.3s, transform 0.3s;
-    }
-
-    .options a:hover {
-      background-color: var(--accent-hover);
-      transform: scale(1.05);
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      background-color: var(--accent);
-      color: white;
-      margin-top: 50px;
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 2em;
-      }
-
-      button, .options a {
-        font-size: 14px;
-        padding: 8px 16px;
-      }
-    }
-
-    /* Info Section */
-    .info-section {
-      padding: 60px 20px;
-      text-align: center;
-      background-color: #ffffff;
-      transition: background 0.3s, color 0.3s;
-    }
-
-    body.dark-mode .info-section {
-      background-color: #2a2a2a;
-      color: var(--text-dark);
-    }
-
-    .info-section h2 {
-      font-size: 2.2em;
-      margin-bottom: 30px;
-    }
-
-    .info-box-container {
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-      flex-wrap: wrap;
-      gap: 25px;
-    }
-
-    .info-box {
-      background-color: #f9f9f9;
-      border-radius: 10px;
-      padding: 25px;
-      width: 280px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-      transition: transform 0.3s, background 0.3s;
-    }
-
-    body.dark-mode .info-box {
-      background-color: #3a3a3a;
-    }
-
-    .info-box:hover {
-      transform: scale(1.05);
-      background-color: #eafaea;
-    }
-
-    .info-box h3 {
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    .info-box p {
-      font-size: 1em;
-      line-height: 1.5em;
-    }
-
-  </style>
+  <title>Cartoonification — Computer Vision &amp; Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
 </head>
 <body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-only" id="mobileNavBtn" aria-label="Toggle navigation">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="brand">
+          <i data-lucide="layers" class="brand-icon"></i>
+          <span class="brand-name">Cartoonification</span>
+          <span class="brand-badge">CV Studio</span>
+        </div>
+      </div>
 
-  <!-- nav bar -->
-  <nav>
-    <h2>Cartoonify</h2>
-    <label class="switch">
-      <input type="checkbox" id="modeToggle" onchange="toggleDarkMode()" />
-      <span class="slider"></span>
-      <span class="toggle-label" id="toggleLabel">Dark Mode: OFF</span>
-    </label>
-  </nav>
+      <div class="topbar-center">
+        <span class="status-pill" id="imageMetaPill">No image loaded</span>
+        <span class="security-pill" title="Secure &amp; Free local cartoonification">
+          <i data-lucide="shield-check"></i>
+          <span>Secure &amp; Free</span>
+        </span>
+      </div>
 
-  <div class="hero">
-    <h1>Cartoonify Your Image</h1>
-    <!-- upload container -->
-    <div class="upload-container">
-      <form method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
-        <input type="file" name="image" accept="image/*" required />
-        <br />
-        <button type="submit">Cartoonify!</button>
-      </form>
-      <div class="loader" id="loader"></div>
+      <div class="topbar-right">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark mode" title="Toggle Dark / Light Mode">
+          <i data-lucide="sun"></i>
+        </button>
+        <label class="btn btn-secondary btn-sm" for="quickFileInput">
+          <i data-lucide="upload"></i>
+          <span>Open Image</span>
+        </label>
+        <input type="file" id="quickFileInput" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden />
+        <button class="icon-btn mobile-only" id="mobileInspectorBtn" aria-label="Toggle inspector">
+          <i data-lucide="sliders-horizontal"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Studio -->
+    <div class="workspace-grid">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav" aria-label="Workspace sections">
+          <div class="nav-group-label">Workspace</div>
+          <button class="nav-item active" data-view="editor">
+            <i data-lucide="wand-2"></i>
+            <span>Cartoonify Studio</span>
+          </button>
+          <button class="nav-item" data-view="webcam">
+            <i data-lucide="camera"></i>
+            <span>Live Webcam</span>
+          </button>
+          <button class="nav-item" data-view="batch">
+            <i data-lucide="images"></i>
+            <span>Batch Processing</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-note">
+            Secure &amp; Free local cartoonification.
+          </div>
+          <div class="legal-links">
+            <button type="button" class="legal-link-btn" data-legal="privacy">Privacy Policy</button>
+            <button type="button" class="legal-link-btn" data-legal="terms">Terms &amp; Copyright</button>
+            <button type="button" class="legal-link-btn" data-legal="cookies">Cookie Notice</button>
+          </div>
+          <div class="copyright-line">&copy; 2026 Cartoonification</div>
+        </div>
+      </aside>
+
+      <!-- Central Workspace -->
+      <main class="canvas-area">
+        <!-- EDITOR / CV TOOLS VIEW -->
+        <section class="view-panel active" id="view-editor">
+          <!-- View Toolbar -->
+          <div class="canvas-toolbar" id="canvasToolbar" hidden>
+            <div class="segmented-control" role="group" aria-label="Comparison view mode">
+              <button class="seg-btn active" data-compare-mode="split">Split</button>
+              <button class="seg-btn" data-compare-mode="side">Side-by-Side</button>
+              <button class="seg-btn" data-compare-mode="processed">Processed</button>
+              <button class="seg-btn" data-compare-mode="original">Original</button>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Canvas zoom">
+              <button class="seg-btn active" data-zoom="1">Fit</button>
+              <button class="seg-btn" data-zoom="1.5">150%</button>
+              <button class="seg-btn" data-zoom="2">200%</button>
+            </div>
+            <div class="toolbar-meta" id="processStats"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="removeImageBtn" title="Remove current image">
+              <i data-lucide="x"></i>
+              <span>Remove Image</span>
+            </button>
+          </div>
+
+          <!-- Empty Upload Dropzone -->
+          <div class="dropzone" id="editorDropzone" tabindex="0" role="button" aria-label="Upload an image">
+            <div class="dropzone-inner">
+              <div class="dropzone-icon">
+                <i data-lucide="image-plus"></i>
+              </div>
+              <h1>Cartoonification Studio</h1>
+              <p>Drag and drop an image here, or click to browse from your device.</p>
+              <span class="dropzone-hint">Supports PNG, JPG, JPEG, WebP (max {{ max_upload_mb }} MB)</span>
+              <button type="button" class="btn btn-primary" id="dropzoneBrowseBtn">
+                <i data-lucide="folder-open"></i>
+                <span>Select Image</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Image Comparison Stage -->
+          <div class="stage-wrapper" id="stageWrapper" hidden>
+            <div class="loading-overlay" id="processingOverlay" hidden>
+              <div class="spinner"></div>
+              <span>Processing image...</span>
+            </div>
+
+            <!-- Split Comparison -->
+            <div class="compare-split" id="compareSplit">
+              <img id="splitProcessedImg" alt="Processed image" class="compare-img" />
+              <div class="compare-original-clip" id="compareOriginalClip">
+                <img id="splitOriginalImg" alt="Original image" class="compare-img" />
+              </div>
+              <div class="compare-divider" id="compareDivider" role="slider" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+                <div class="compare-handle">
+                  <i data-lucide="chevrons-left-right"></i>
+                </div>
+              </div>
+              <span class="compare-label label-left">Original</span>
+              <span class="compare-label label-right">Processed</span>
+            </div>
+
+            <!-- Side-by-Side Comparison -->
+            <div class="compare-side" id="compareSide" hidden>
+              <div class="side-pane">
+                <span class="pane-tag">Original</span>
+                <img id="sideOriginalImg" alt="Original image" />
+              </div>
+              <div class="side-pane">
+                <span class="pane-tag">Processed</span>
+                <img id="sideProcessedImg" alt="Processed image" />
+              </div>
+            </div>
+
+            <!-- Single Image View -->
+            <div class="compare-single" id="compareSingle" hidden>
+              <img id="singleViewImg" alt="Image preview" />
+            </div>
+          </div>
+        </section>
+
+        <!-- BATCH VIEW -->
+        <section class="view-panel" id="view-batch">
+          <div class="panel-container">
+            <div class="panel-header">
+              <div>
+                <h2>Batch Image Processing</h2>
+                <p>Apply a selected filter to up to {{ max_batch_files }} images and download all results as a ZIP archive.</p>
+              </div>
+            </div>
+
+            <form id="batchForm" class="card-block">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="batchFilesInput">Select Images</label>
+                  <input type="file" id="batchFilesInput" name="images" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="file-input" />
+                </div>
+                <div class="form-group">
+                  <label for="batchFilterSelect">Filter</label>
+                  <select id="batchFilterSelect" name="filter_name" class="select-input">
+                    {% for f in filters %}
+                      {% if f.id != 'none' %}
+                        <option value="{{ f.id }}" {% if f.id == 'whitebox_onnx' %}selected{% endif %}>{{ f.label }}</option>
+                      {% endif %}
+                    {% endfor %}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="batchFormatSelect">Output Format</label>
+                  <select id="batchFormatSelect" name="output_format" class="select-input">
+                    <option value="png" selected>PNG</option>
+                    <option value="jpg">JPEG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="batch-actions">
+                <button type="submit" class="btn btn-primary" id="runBatchBtn">
+                  <i data-lucide="play"></i>
+                  <span>Process Batch</span>
+                </button>
+                <a href="#" class="btn btn-secondary" id="batchZipDownload" hidden>
+                  <i data-lucide="archive"></i>
+                  <span>Download All (ZIP)</span>
+                </a>
+              </div>
+              <div class="batch-progress" id="batchProgress" hidden>
+                <div class="spinner sm"></div>
+                <span>Processing batch images...</span>
+              </div>
+            </form>
+
+            <div class="batch-summary" id="batchSummary" hidden></div>
+            <div class="batch-grid" id="batchResultsGrid"></div>
+          </div>
+        </section>
+
+        <!-- WEBCAM VIEW -->
+        <section class="view-panel" id="view-webcam">
+          <div class="panel-container">
+            <div class="panel-header">
+              <div>
+                <h2>Webcam Capture</h2>
+                <p>Optional live camera capture. Camera access is only requested when you click Start Camera.</p>
+              </div>
+            </div>
+
+            <div class="card-block webcam-card">
+              <div class="webcam-controls">
+                <button type="button" class="btn btn-primary" id="startWebcamBtn">
+                  <i data-lucide="video"></i>
+                  <span>Start Camera</span>
+                </button>
+                <select id="webcamStyleSelect" class="select-input" style="width: auto; min-width: 170px;">
+                  {% for f in filters %}
+                    {% if f.id != 'none' %}
+                      <option value="{{ f.id }}" {% if f.id == 'whitebox_onnx' %}selected{% endif %}>{{ f.label }}</option>
+                    {% endif %}
+                  {% endfor %}
+                </select>
+                <label class="checkbox-row" style="margin-top: 0;">
+                  <input type="checkbox" id="liveAutoConvertToggle" />
+                  <span>Live Auto-Convert</span>
+                </label>
+                <button type="button" class="btn btn-secondary" id="captureWebcamBtn" disabled>
+                  <i data-lucide="aperture"></i>
+                  <span>Capture &amp; Save</span>
+                </button>
+                <button type="button" class="btn btn-ghost" id="stopWebcamBtn" disabled>
+                  <i data-lucide="video-off"></i>
+                  <span>Stop Camera</span>
+                </button>
+              </div>
+
+              <div class="webcam-status" id="webcamStatus">Camera is off. Click "Start Camera" to begin.</div>
+
+              <div class="webcam-stage">
+                <div class="webcam-box">
+                  <span class="pane-tag">Live Preview</span>
+                  <video id="webcamVideo" autoplay playsinline muted></video>
+                  <canvas id="webcamCanvas" hidden></canvas>
+                </div>
+                <div class="webcam-box" style="position: relative;">
+                  <span class="pane-tag">Cartoonified Capture</span>
+                  <button type="button" class="btn btn-ghost btn-sm corner-remove-btn" id="clearWebcamResultBtn" title="Clear capture" hidden>
+                    <i data-lucide="x"></i>
+                    <span>Remove</span>
+                  </button>
+                  <img id="webcamResultImg" alt="Captured cartoonified result" hidden />
+                  <div class="empty-box-hint" id="webcamResultPlaceholder">Captured result will appear here</div>
+                </div>
+              </div>
+
+              <div class="webcam-actions" id="webcamDownloadRow" hidden>
+                <a href="#" class="btn btn-primary" id="webcamDownloadBtn">
+                  <i data-lucide="download"></i>
+                  <span>Download Capture</span>
+                </a>
+                <button type="button" class="btn btn-secondary" id="webcamSendToEditorBtn">
+                  <i data-lucide="wand-2"></i>
+                  <span>Open in Image Editor</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Inspector Panel -->
+      <aside class="inspector" id="inspector">
+        <div class="inspector-tabs" role="tablist" style="grid-template-columns: 1fr 1fr;">
+          <button class="tab-btn active" data-inspector-tab="filters" role="tab">Models</button>
+          <button class="tab-btn" data-inspector-tab="adjust" role="tab">Adjust</button>
+        </div>
+
+        <div class="inspector-body">
+          <!-- FILTERS TAB -->
+          <div class="inspector-pane active" id="tab-filters">
+            <div class="control-section">
+              <label class="control-label" for="filterSelect">Style Model</label>
+              <select id="filterSelect" class="select-input">
+                {% for f in filters %}
+                  <option value="{{ f.id }}" {% if f.id == 'whitebox_onnx' %}selected{% endif %}>{{ f.label }}</option>
+                {% endfor %}
+              </select>
+              <div class="slider-row" style="margin-top: 10px;">
+                <div class="slider-header">
+                  <span>Style Intensity (Likeness)</span>
+                  <span class="val-badge" id="valFilterStrength">90%</span>
+                </div>
+                <input type="range" id="filterStrength" min="25" max="100" step="5" value="90" />
+              </div>
+              <label class="checkbox-row" style="margin-top: 6px;">
+                <input type="checkbox" id="hdClarityToggle" checked />
+                <span>HD Clarity &amp; Detail Boost</span>
+              </label>
+            </div>
+
+            <!-- Classic Cartoon Parameters -->
+            <div class="control-section" id="classicParamsBox">
+              <div class="section-title">Original Research Parameters</div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>Median Blur</span>
+                  <span class="val-badge" id="valMedianKsize">5</span>
+                </div>
+                <input type="range" id="paramMedianKsize" min="3" max="15" step="2" value="5" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>Edge Block Size</span>
+                  <span class="val-badge" id="valEdgeBlock">9</span>
+                </div>
+                <input type="range" id="paramEdgeBlock" min="3" max="25" step="2" value="9" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>Edge Detail (C)</span>
+                  <span class="val-badge" id="valEdgeC">9</span>
+                </div>
+                <input type="range" id="paramEdgeC" min="2" max="20" step="1" value="9" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header">
+                  <span>Color Smoothness</span>
+                  <span class="val-badge" id="valSigmaColor">300</span>
+                </div>
+                <input type="range" id="paramSigmaColor" min="50" max="450" step="25" value="300" />
+              </div>
+            </div>
+            <div id="smoothParamsBox" hidden></div>
+          </div>
+
+          <!-- ADJUSTMENTS TAB -->
+          <div class="inspector-pane" id="tab-adjust">
+            <div class="control-section">
+              <div class="section-header-row">
+                <span class="section-title">Tone &amp; Color</span>
+                <button type="button" class="text-btn" id="resetAdjustBtn">Reset</button>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-header"><span>Brightness</span><span class="val-badge" id="valBrightness">0</span></div>
+                <input type="range" id="adjBrightness" min="-80" max="80" step="2" value="0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Contrast</span><span class="val-badge" id="valContrast">1.0</span></div>
+                <input type="range" id="adjContrast" min="0.5" max="2.0" step="0.05" value="1.0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Saturation</span><span class="val-badge" id="valSaturation">1.0</span></div>
+                <input type="range" id="adjSaturation" min="0.0" max="2.0" step="0.05" value="1.0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Sharpness</span><span class="val-badge" id="valSharpness">0.0</span></div>
+                <input type="range" id="adjSharpness" min="0.0" max="2.0" step="0.1" value="0.0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-header"><span>Gaussian Blur</span><span class="val-badge" id="valBlur">0</span></div>
+                <input type="range" id="adjBlur" min="0" max="12" step="1" value="0" />
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="adjGrayscale" />
+                <span>Force Grayscale</span>
+              </label>
+            </div>
+
+            <div class="control-section">
+              <span class="section-title">Transform</span>
+              <div class="transform-grid">
+                <button type="button" class="btn btn-secondary btn-sm" id="rotateLeftBtn">
+                  <i data-lucide="rotate-ccw"></i><span>-90°</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="rotateRightBtn">
+                  <i data-lucide="rotate-cw"></i><span>+90°</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="flipHBtn">
+                  <i data-lucide="flip-horizontal"></i><span>Flip H</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="flipVBtn">
+                  <i data-lucide="flip-vertical"></i><span>Flip V</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CV TOOLS TAB (kept hidden; streamlined studio) -->
+          <div class="inspector-pane" id="tab-cv" hidden></div>
+        </div>
+
+        <!-- Export & Actions Footer -->
+        <div class="inspector-footer">
+          <div class="export-row">
+            <div class="export-col">
+              <label class="control-label" for="outputFormatSelect">Format</label>
+              <select id="outputFormatSelect" class="select-input">
+                <option value="png" selected>PNG</option>
+                <option value="jpg">JPEG</option>
+                <option value="webp">WebP</option>
+              </select>
+            </div>
+            <div class="export-col">
+              <div class="slider-header">
+                <span class="control-label">Quality</span>
+                <span class="val-badge" id="valQuality">92</span>
+              </div>
+              <input type="range" id="outputQuality" min="20" max="100" step="2" value="92" />
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-primary btn-block" id="applyProcessBtn" disabled>
+              <i data-lucide="sparkles"></i>
+              <span>Apply &amp; Process</span>
+            </button>
+            <a href="#" class="btn btn-secondary btn-block disabled" id="downloadResultBtn" aria-disabled="true">
+              <i data-lucide="download"></i>
+              <span>Download Output</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 
-  <!-- Info Section -->
-  <section class="info-section">
-    <h2>What Makes Us Special</h2>
-    <div class="info-box-container">
-      <div class="info-box">
-        <h3>About Our Project</h3>
-        <p>Cartoonify transforms your photos into artistic cartoon versions using python flask. Our goal is to make creativity effortless and fun!</p>
+  <!-- Legal / Policy Modal -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="legalModalTitle">Policy</h3>
+        <button type="button" class="icon-btn" id="closeLegalModalBtn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
       </div>
-      <div class="info-box">
-        <h3>Security</h3>
-        <p>Your uploaded images are processed safely and securely. We never store your files permanently — your privacy is our top priority.</p>
-      </div>
-      <div class="info-box">
-        <h3>Instant Image Generation</h3>
-        <p>Experience lightning-fast image cartoonification in seconds. Upload, click, and get your unique cartoon masterpiece instantly.</p>
-      </div>
-    </div>
-  </section>
-
-  {% if uploaded_image %}
-  <div class="popup" id="popup"> Cartoonification Complete!</div>
-  <div class="output-container" style="text-align:center;">
-    <img src="{{ uploaded_image }}" alt="Cartoon Image" />
-    <div class="options">
-      <a href="{{ uploaded_image }}" download>Download</a>
-      <a href="{{ url_for('index') }}">Re-upload</a>
+      <div class="modal-body" id="legalModalBody"></div>
     </div>
   </div>
-  {% endif %}
 
-  <footer>
-    <p>&copy; 2025 Cartoonify. All rights reserved.</p>
-  </footer>
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script>
-    const body = document.body;
-    const toggle = document.getElementById("modeToggle");
-    const label = document.getElementById("toggleLabel");
-
-    // Load saved theme
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      body.classList.add("dark-mode");
-      toggle.checked = true;
-      label.textContent = "Dark Mode: ON";
-    }
-
-    function toggleDarkMode() {
-      if (toggle.checked) {
-        body.classList.add("dark-mode");
-        label.textContent = "Dark Mode: ON";
-        localStorage.setItem("theme", "dark");
-      } else {
-        body.classList.remove("dark-mode");
-        label.textContent = "Dark Mode: OFF";
-        localStorage.setItem("theme", "light");
-      }
-    }
-
-    function showLoader() {
-      document.getElementById("loader").style.display = "block";
-    }
-
-    // Show popup if image is rendered
-    window.onload = function () {
-      const imageRendered = {{ 'true' if uploaded_image else 'false' }};
-      if (imageRendered) {
-        const popup = document.getElementById("popup");
-        popup.style.display = "block";
-        setTimeout(() => {
-          popup.style.display = "none";
-        }, 3000);
-      }
-    };
-  </script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/batch.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/webcam.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

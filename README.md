@@ -1,168 +1,112 @@
-# 🎨 Cartoonify Image Web App
+# Cartoonification
 
-The **Cartoonify Image Web App** is a simple and interactive web application that transforms normal photos into **cartoon-style images**.
-
-The application is built using **Python, Flask, and OpenCV**. Users can upload an image through the web interface, and the system processes the image using computer vision techniques to generate a cartoon version.
-
-The final cartoon image is displayed on the webpage and can also be **downloaded directly by the user*
+Turn everyday photos and live webcam snapshots into **Cartoonify** and **Anime Style** artwork in seconds — built with **Python**, **Flask**, and **OpenCV**.
 
 ---
 
-# 🚀 Features
+## Features
 
-* Upload images directly from your device
-* Convert images into cartoon-style artwork automatically
-* Fast image processing using OpenCV
-* Dark Mode / Light Mode interface
-* Loading animation while the image is being processed
-* Popup notification when the cartoon image is ready
-* Preview the generated cartoon image on the page
-* Download the cartoon image easily
-* Responsive design that works on desktop and mobile devices
-
----
-
-# 🛠️ Technologies Used
-
-## Backend
-
-* **Python** – Core programming language used to build the application
-* **Flask** – Lightweight web framework used to create the web server and handle requests
-* **OpenCV** – Computer vision library used for image processing
-* **NumPy** – Used for handling image arrays and mathematical operations
-
-## Frontend
-
-* **HTML5** – Structure of the web page
-* **CSS3** – Styling and layout
-* **JavaScript** – Interactive features such as dark mode and loader animation
-
-## Additional Libraries
-
-* **Werkzeug** – Used for secure file uploads with `secure_filename()`
+- **Simple Style Selection:**
+  - **Cartoonify** — Clean, high-detail cartoon artwork.
+  - **Anime Style** — Vibrant anime-inspired illustration.
+  - **Original** — View and adjust your photo without stylization.
+- **Easy Fine-Tuning:**
+  - **Style Intensity** slider to control how much cartoon effect is applied.
+  - **HD Clarity & Detail Boost** for sharper edges and textures.
+  - **Adjust** tab for Brightness, Contrast, Saturation, Sharpness, Blur, Grayscale, Rotate, and Flip.
+- **Before & After Comparison:** Drag the split slider, view side-by-side, or zoom (`Fit`, `150%`, `200%`).
+- **Live Webcam:** Start your camera, preview cartoon styles live, capture, and download.
+- **Batch Processing:** Upload multiple photos at once and download all results together as a ZIP file.
+- **Dark & Light Mode:** Switch themes anytime from the top bar.
+- **Privacy-Friendly:** Photos are processed temporarily and removed automatically, with a **Remove Image** button to clear your photo immediately.
 
 ---
 
-# 📂 Project Structure
+## Quick Start (Run Locally)
 
-```
-cartoonify-project
-│
-├── app.py
-│
-├── static
-│   ├── uploads      # Stores uploaded images temporarily
-│   └── outputs      # Stores generated cartoon images
-│
-├── templates
-│   └── index.html   # Main user interface
-│
-└── README.md
-```
+Make sure **Python 3.10+** is installed, then run:
 
----
+```bash
+# 1. Install required packages
+pip install -r requirements.txt
 
-# ⚙️ Installation Guide
+# 2. Download the style models
+python scripts/download_models.py
 
-Follow these steps to run the project on your local machine.
-
-### 1️⃣ Clone the Repository
-
-```
-git clone https://github.com/yourusername/cartoonify-project.git
-cd cartoonify-project
-```
-
-### 2️⃣ Install Required Libraries
-
-Install the dependencies using pip:
-
-```
-pip install flask opencv-python numpy werkzeug
-```
-
-### 3️⃣ Run the Application
-
-Start the Flask server:
-
-```
+# 3. Start the app
 python app.py
 ```
 
----
+Open your browser and go to:
 
-# 🌐 Open the Application in Your Browser
-
-Once the server is running, open your browser and go to:
-
-```
+```text
 http://127.0.0.1:5000
 ```
 
-You will see the Cartoonify interface where you can upload an image and generate the cartoon version.
+---
+
+## How to Use
+
+1. **Upload an Image:** Drag and drop a `PNG`, `JPG`, `JPEG`, or `WebP` photo onto the canvas (or click **Open Image**).
+2. **Choose a Style:** Pick **Cartoonify**, **Anime Style**, or **Original** from the right panel.
+3. **Compare & Adjust:** Drag the center slider to compare Before and After, or tweak Brightness, Contrast, and Style Intensity.
+4. **Download:** Choose `PNG`, `JPEG`, or `WebP`, then click **Download Output** to save it to your device.
+5. **Remove:** Click **Remove Image** at the top of the canvas whenever you want to clear your photo and start fresh.
 
 ---
 
-# 🧠 How the Application Works
+## System Architecture
 
-The cartoonification process is performed using several **image processing techniques** provided by OpenCV.
-
-Step-by-step process:
-
-1. The user uploads an image through the web interface.
-2. Flask receives the uploaded file and saves it temporarily.
-3. The image is processed using OpenCV.
-4. Several transformations are applied to create a cartoon effect.
-5. The processed image is saved in the outputs folder.
-6. The final cartoon image is displayed on the webpage.
-7. The user can download the generated cartoon image.
-
----
-
-# 📸 Image Processing Pipeline
-
-The following steps are used to convert the original image into a cartoon image:
-
-```
-Original Image
-      ↓
-Convert Image to Grayscale
-      ↓
-Apply Median Blur (reduce noise)
-      ↓
-Detect Edges using Adaptive Threshold
-      ↓
-Apply Bilateral Filter (smooth colors)
-      ↓
-Combine Edges with Color Image
-      ↓
-Generate Cartoon Image
+```mermaid
+flowchart LR
+    U["User Browser (HTML / CSS / JS)"] -->|HTTPS / HTTP| R["Flask Routes (routes/main.py & routes/api.py)"]
+    R --> V["Validation & Storage (services/storage.py)"]
+    R --> P["Processing Pipeline (core/pipeline.py)"]
+    P --> E["OpenCV Engine (core/engine.py)"]
+    P --> M["Style Models (core/onnx_models.py)"]
+    P --> B["Batch Processor (services/batch.py)"]
+    V --> T["Temporary Storage (Auto-Cleaned)"]
 ```
 
 ---
 
-# 🔒 Security Considerations
+## System Workflow
 
-The application includes basic security practices:
-
-* Uploaded filenames are cleaned using **Werkzeug secure_filename**
-* Files are processed locally on the server
-* Images are not stored permanently beyond the processing stage
+```mermaid
+flowchart TD
+    A["1. Upload Image or Capture Webcam"] --> B["2. Validate Format, Size & Pixels"]
+    B --> C["3. Resize Safely (Preserve Aspect Ratio)"]
+    C --> D["4. Apply Selected Style (Cartoonify / Anime Style / Original)"]
+    D --> E["5. Apply Optional Clarity & Adjustments"]
+    E --> F["6. Compare Before & After on Canvas"]
+    F --> G["7. Download Locally (PNG / JPEG / WebP / ZIP)"]
+    G --> H["8. Remove Image or Auto-Expire"]
+```
 
 ---
 
-# 🎯 Future Improvements
+## Project Layout
 
-Some features that can be added in future versions:
+```text
+cartoonification/
+├── app.py                  # Main web application
+├── config.py               # App settings
+├── requirements.txt        # Python dependencies
+├── Dockerfile              # Container setup for hosting
+├── Procfile                # Web server start command for hosting
+├── core/                   # Image processing and style modules
+├── routes/                 # Web pages and upload/download handlers
+├── services/               # File handling and batch ZIP builder
+├── scripts/                # Model download helper
+├── static/                 # Stylesheets and frontend scripts
+├── templates/              # HTML interface
+└── tests/                  # Automated tests
+```
 
-* Multiple cartoon styles and filters
-* Drag and drop image upload
-* Before / After comparison slider
-* Real-time webcam cartoon filter
-* Cloud deployment for public access
-* Image history gallery
+---
 
-# ⭐ Support
+## Running Tests
 
-If you like this project, please consider **starring the repository on GitHub**.
-Your support helps the project grow and reach more developers.
+```bash
+python -m pytest -v
+```

@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+tests
+external
+*.db
+*.sqlite3
+static/uploads/*
+static/outputs/*
