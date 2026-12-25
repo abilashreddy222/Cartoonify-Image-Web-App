@@ -29,7 +29,7 @@ from core.onnx_models import run_animegan_onnx, run_super_res_onnx, run_whitebox
 
 _IMAGE_CACHE: OrderedDict[tuple[str, float, int], np.ndarray] = OrderedDict()
 _CACHE_LOCK = threading.Lock()
-_CACHE_MAX_ENTRIES = 4
+_CACHE_MAX_ENTRIES = 1
 
 
 def _get_cached_resized_image(path: str, max_dim: int) -> np.ndarray:
@@ -188,7 +188,7 @@ def run_pipeline(
 
     s = max(0.1, min(1.0, float(filter_strength)))
     base_before_filter = img.copy() if (s < 0.99 and filter_name != "none") else None
-    infer_dim = 512 if preview_mode else 1024
+    infer_dim = 384 if preview_mode else 576
 
     if filter_name == "whitebox_onnx":
         img = run_whitebox_onnx(img, models_dir=models_dir or "models", max_infer_dim=infer_dim)

@@ -24,6 +24,19 @@
     }, 250);
   }
 
+  async function parseJsonSafe(res) {
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(
+        res.status >= 500
+          ? "Server is temporarily busy or ran low on memory. Please try again."
+          : "Unexpected server response. Please try again."
+      );
+    }
+  }
+
   function showToast(message, type = "info") {
     const container = document.getElementById("toastContainer");
     if (!container) return;
@@ -161,7 +174,7 @@
     setOverlay(true);
     try {
       const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
       if (!res.ok) throw new Error(data.error || "Upload failed.");
 
       state.uploadFilename = data.upload_filename;
@@ -193,7 +206,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
       if (!res.ok) throw new Error(data.error || "Processing failed.");
 
       state.outputFilename = data.output_filename;

@@ -40,7 +40,13 @@ window.BatchModule = (() => {
           method: "POST",
           body: formData,
         });
-        const data = await res.json();
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          throw new Error("Batch processing timed out or server is busy. Try fewer images.");
+        }
         if (!res.ok) {
           throw new Error(data.error || "Batch processing failed.");
         }

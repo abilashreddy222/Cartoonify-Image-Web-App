@@ -5,6 +5,7 @@ onnxruntime-gpu is installed). All models are optional; the application works
 without them using classical OpenCV filters.
 """
 
+import gc
 import os
 import threading
 from typing import Any
@@ -76,8 +77,15 @@ def _get_session(model_path: str) -> Any:
     with _SESSION_LOCK:
         session = _SESSION_CACHE.get(model_path)
         if session is None:
+            # Keep only 1 ONNX model in memory at a time for 512 MB cloud containers
+            if _SESSION_CACHE:
+                _SESSION_CACHE.clear()
+                gc.collect()
             opts = ort.SessionOptions()
-            opts.intra_op_num_threads = min(4, os.cpu_count() or 2)
+            opts.intra_op_num_threads = 1
+            opts.inter_op_num_threads = 1
+            opts.enable_cpu_mem_arena = False
+            opts.enable_mem_pattern = False
             providers = [
                 p
                 for p in ("CUDAExecutionProvider", "CPUExecutionProvider")

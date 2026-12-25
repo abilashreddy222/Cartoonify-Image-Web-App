@@ -28,8 +28,8 @@ class Config:
 
     MAX_CONTENT_LENGTH = int(os.environ.get("MAX_UPLOAD_BYTES", 16 * 1024 * 1024))
     MAX_BATCH_FILES = int(os.environ.get("MAX_BATCH_FILES", 20))
-    PREVIEW_MAX_DIMENSION = int(os.environ.get("PREVIEW_MAX_DIMENSION", 960))
-    MAX_IMAGE_DIMENSION = int(os.environ.get("MAX_IMAGE_DIMENSION", 3200))
+    PREVIEW_MAX_DIMENSION = int(os.environ.get("PREVIEW_MAX_DIMENSION", 720))
+    MAX_IMAGE_DIMENSION = int(os.environ.get("MAX_IMAGE_DIMENSION", 1600))
     FILE_RETENTION_SECONDS = int(os.environ.get("FILE_RETENTION_SECONDS", 120))
 
     ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}

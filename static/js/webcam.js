@@ -63,7 +63,9 @@ window.WebcamModule = (() => {
             const fd = new FormData();
             fd.append("image", blob, "webcam_capture.jpg");
             const upRes = await fetch("/api/upload", { method: "POST", body: fd });
-            const upData = await upRes.json();
+            const upText = await upRes.text();
+            let upData;
+            try { upData = JSON.parse(upText); } catch { throw new Error("Upload failed."); }
             if (!upRes.ok) throw new Error(upData.error || "Upload failed.");
 
             const procRes = await fetch("/api/process", {
@@ -79,7 +81,9 @@ window.WebcamModule = (() => {
                 record_history: recordHistory,
               }),
             });
-            const procData = await procRes.json();
+            const procText = await procRes.text();
+            let procData;
+            try { procData = JSON.parse(procText); } catch { throw new Error("Processing timed out or server is busy."); }
             if (!procRes.ok) throw new Error(procData.error || "Processing failed.");
 
             lastCaptureUpload = { upData, procData };
