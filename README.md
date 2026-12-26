@@ -1,39 +1,127 @@
-# Cartoonification
+# 🎨 Cartoonification
 
-Turn everyday photos and live webcam snapshots into **Cartoonify** and **Anime Style** artwork in seconds — built with **Python**, **Flask**, and **OpenCV**.
+**Cartoonification** is a fast, privacy-first web application that transforms everyday photos and live webcam snapshots into **Cartoonify** and **Anime Style** artwork.
 
----
+Built with **Python**, **Flask**, **OpenCV**, **Pillow**, and **ONNX Runtime**, it combines the original classical computer vision research pipeline with modern neural style models in a clean, responsive studio that works on desktop, laptop, and mobile devices.
 
-## Features
-
-- **Simple Style Selection:**
-  - **Cartoonify** — Clean, high-detail cartoon artwork.
-  - **Anime Style** — Vibrant anime-inspired illustration.
-  - **Original** — View and adjust your photo without stylization.
-- **Easy Fine-Tuning:**
-  - **Style Intensity** slider to control how much cartoon effect is applied.
-  - **HD Clarity & Detail Boost** for sharper edges and textures.
-  - **Adjust** tab for Brightness, Contrast, Saturation, Sharpness, Blur, Grayscale, Rotate, and Flip.
-- **Before & After Comparison:** Drag the split slider, view side-by-side, or zoom (`Fit`, `150%`, `200%`).
-- **Live Webcam:** Start your camera, preview cartoon styles live, capture, and download.
-- **Batch Processing:** Upload multiple photos at once and download all results together as a ZIP file.
-- **Dark & Light Mode:** Switch themes anytime from the top bar.
-- **Privacy-Friendly:** Photos are processed temporarily and removed automatically, with a **Remove Image** button to clear your photo immediately.
+🌐 **Live App:** https://cartoonify-image-web-app.onrender.com
 
 ---
 
-## Quick Start (Run Locally)
+## 💡 Why This Project & Purpose
 
-Make sure **Python 3.10+** is installed, then run:
+Most online cartoonifier tools require paid subscriptions, add watermarks, compress output quality, or store personal photos permanently on third-party servers.
+
+**Cartoonification** was built to solve these problems by providing:
+- **Accessible Creativity:** Anyone—students, creators, educators, and everyday users—can turn photos into crisp cartoon and anime art for free with zero watermarks.
+- **Privacy-Safe Visuals:** People can create stylized cartoon avatars for social media, profiles, and presentations without exposing raw personal photos or location metadata.
+- **Research + Practical Engineering:** Preserves the original academic **Cartoonification** OpenCV pipeline while upgrading it into a real-world, production-ready web application.
+
+---
+
+## ✨ Advantages Over Standard Cartoonifiers
+
+- **Multiple Styles in One Place:** Switch between **Cartoonify**, **Anime Style**, and **Original** with one click.
+- **Likeness Control:** Use the **Style Intensity** slider (`25%–100%`) so your cartoon output still looks like you, instead of distorting facial features.
+- **Crisp HD Clarity:** Built-in **HD Clarity & Detail Boost** and aspect-ratio-safe scaling prevent blurry or stretched photos.
+- **No Permanent Storage:** Uploaded photos are processed temporarily, metadata (EXIF/GPS) is stripped on export, and you can delete your image immediately with **Remove Image**.
+- **Works Everywhere:** Responsive layout for mobile phones, tablets, laptops, and desktops—plus Dark & Light mode.
+
+---
+
+## 🚀 Features
+
+* **Style Selection:** **Cartoonify**, **Anime Style**, and **Original**
+* **Fine-Tuning Controls:** Style Intensity slider, HD Clarity & Detail Boost, Brightness, Contrast, Saturation, Sharpness, Blur, Grayscale, Rotate, and Flip
+* **Before / After Comparison:** Draggable split slider, Side-by-Side view, and Canvas Zoom (`Fit`, `150%`, `200%`)
+* **Live Webcam Studio:** Start camera on demand, toggle **Live Auto-Convert**, capture, and download (with a corner **Remove** button)
+* **Batch Processing:** Convert multiple images at once and download all results together as a `.zip` file
+* **Multi-Format Export:** Download directly as `PNG`, `JPEG`, or `WebP`
+* **Dark & Light Mode:** Switch themes anytime from the top bar
+* **Built-In Legal Notices:** Privacy Policy, Terms & Copyright, and Cookie Notice
+
+---
+
+## 🛠️ Technologies Used
+
+### Backend
+* **Python 3.12** – Core programming language
+* **Flask & Gunicorn** – Web framework and production WSGI server
+* **OpenCV & NumPy** – Classical computer vision filtering and image array processing
+* **Pillow** – Safe image format validation and EXIF orientation handling
+* **ONNX Runtime** – Fast CPU inference for Cartoonify and Anime Style models
+
+### Frontend
+* **HTML5 & CSS3** – Responsive 3-pane studio layout with Dark/Light themes
+* **JavaScript** – Drag-and-drop uploads, split comparison slider, live webcam, and batch processing
+* **Lucide Icons** – Clean, consistent UI iconography
+
+---
+
+## 🏗️ System Architecture & Workflow
+
+```mermaid
+flowchart LR
+    U["User Browser (Desktop / Mobile)"] -->|HTTPS| R["Flask Routes (routes/main.py & routes/api.py)"]
+    R --> V["Validation & Temp Storage (services/storage.py)"]
+    R --> P["Processing Pipeline (core/pipeline.py)"]
+    P --> E["OpenCV Engine (core/engine.py)"]
+    P --> M["Style Models (core/onnx_models.py)"]
+    P --> B["Batch ZIP Builder (services/batch.py)"]
+```
+
+```mermaid
+flowchart TD
+    A["1. Upload Image or Capture Webcam"] --> B["2. Validate Format, Size & Dimensions"]
+    B --> C["3. Resize Safely (Preserve Aspect Ratio)"]
+    C --> D["4. Apply Cartoonify / Anime Style / Original"]
+    D --> E["5. Apply Clarity & Adjustments"]
+    E --> F["6. Compare Before & After on Canvas"]
+    F --> G["7. Download Locally (PNG / JPEG / WebP / ZIP)"]
+    G --> H["8. Remove Image or Auto-Expire"]
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+Cartoonify-Image-Web-App/
+├── app.py                  # Flask application factory & security headers
+├── config.py               # Environment settings & limits
+├── requirements.txt        # Python dependencies
+├── Dockerfile              # Container recipe for cloud hosting
+├── Procfile                # Process command for cloud hosting
+├── core/                   # Image processing, OpenCV engine & style models
+├── routes/                 # Web page & API routes
+├── services/               # Upload validation, temp cleanup & batch ZIP
+├── scripts/                # Model download helper
+├── static/                 # CSS & JavaScript modules
+├── templates/              # HTML studio interface
+└── tests/                  # Automated Pytest regression suite
+```
+
+---
+
+## ⚙️ Installation Guide (Run Locally)
+
+### 1️⃣ Clone the Repository
 
 ```bash
-# 1. Install required packages
+git clone https://github.com/abilashreddy222/Cartoonify-Image-Web-App.git
+cd Cartoonify-Image-Web-App
+```
+
+### 2️⃣ Install Required Libraries
+
+```bash
 pip install -r requirements.txt
+```
 
-# 2. Download the style models
+### 3️⃣ Download Style Models & Run
+
+```bash
 python scripts/download_models.py
-
-# 3. Start the app
 python app.py
 ```
 
@@ -45,68 +133,34 @@ http://127.0.0.1:5000
 
 ---
 
-## How to Use
+## 🧠 How the Application Works
 
-1. **Upload an Image:** Drag and drop a `PNG`, `JPG`, `JPEG`, or `WebP` photo onto the canvas (or click **Open Image**).
-2. **Choose a Style:** Pick **Cartoonify**, **Anime Style**, or **Original** from the right panel.
-3. **Compare & Adjust:** Drag the center slider to compare Before and After, or tweak Brightness, Contrast, and Style Intensity.
-4. **Download:** Choose `PNG`, `JPEG`, or `WebP`, then click **Download Output** to save it to your device.
-5. **Remove:** Click **Remove Image** at the top of the canvas whenever you want to clear your photo and start fresh.
-
----
-
-## System Architecture
-
-```mermaid
-flowchart LR
-    U["User Browser (HTML / CSS / JS)"] -->|HTTPS / HTTP| R["Flask Routes (routes/main.py & routes/api.py)"]
-    R --> V["Validation & Storage (services/storage.py)"]
-    R --> P["Processing Pipeline (core/pipeline.py)"]
-    P --> E["OpenCV Engine (core/engine.py)"]
-    P --> M["Style Models (core/onnx_models.py)"]
-    P --> B["Batch Processor (services/batch.py)"]
-    V --> T["Temporary Storage (Auto-Cleaned)"]
-```
+1. **Upload or Capture:** Drop an image (`PNG`, `JPG`, `JPEG`, or `WebP`) onto the canvas or capture a frame from **Live Webcam**.
+2. **Validation:** The server verifies the file extension, size limit, and actual image headers before processing.
+3. **Processing:** Resizes large images proportionally without distortion and applies **Cartoonify**, **Anime Style**, or **Original** along with your clarity and color adjustments.
+4. **Compare & Download:** Inspect the result using the draggable Before/After slider and download it directly to your device.
+5. **Cleanup:** Click **Remove Image** anytime to clear the photo immediately, or let temporary files expire automatically.
 
 ---
 
-## System Workflow
+## 🔒 Security & Privacy
 
-```mermaid
-flowchart TD
-    A["1. Upload Image or Capture Webcam"] --> B["2. Validate Format, Size & Pixels"]
-    B --> C["3. Resize Safely (Preserve Aspect Ratio)"]
-    C --> D["4. Apply Selected Style (Cartoonify / Anime Style / Original)"]
-    D --> E["5. Apply Optional Clarity & Adjustments"]
-    E --> F["6. Compare Before & After on Canvas"]
-    F --> G["7. Download Locally (PNG / JPEG / WebP / ZIP)"]
-    G --> H["8. Remove Image or Auto-Expire"]
-```
+* **No Database Storage:** User images, filenames, and personal data are never stored in a database.
+* **Temporary Processing Only:** Files are stored in private temporary storage outside `static/` and deleted automatically (or immediately via **Remove Image**).
+* **Metadata Stripping:** GPS location and camera EXIF data are stripped from every downloaded output.
+* **Safe File Handling:** Enforces file-size limits, image pixel-dimension limits, sanitized random filenames, and path-traversal protection.
 
 ---
 
-## Project Layout
-
-```text
-cartoonification/
-├── app.py                  # Main web application
-├── config.py               # App settings
-├── requirements.txt        # Python dependencies
-├── Dockerfile              # Container setup for hosting
-├── Procfile                # Web server start command for hosting
-├── core/                   # Image processing and style modules
-├── routes/                 # Web pages and upload/download handlers
-├── services/               # File handling and batch ZIP builder
-├── scripts/                # Model download helper
-├── static/                 # Stylesheets and frontend scripts
-├── templates/              # HTML interface
-└── tests/                  # Automated tests
-```
-
----
-
-## Running Tests
+## 🧪 Running Tests
 
 ```bash
 python -m pytest -v
 ```
+
+---
+
+## ⭐ Support
+
+If you like this project, please consider **starring the repository on GitHub**:  
+https://github.com/abilashreddy222/Cartoonify-Image-Web-App
